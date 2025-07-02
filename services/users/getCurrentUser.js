@@ -1,22 +1,21 @@
-const {
-  separatesCategoriesByType,
-  getTransactionsTotal,
-} = require("../../helpers");
-const { User, Category } = require("../../models");
+const { User, Category } = require('../../models');
+const { separatesCategoriesByType } = require('../../helpers');
 
-const getCurrentUser = async (user) => {
+const getCurrentUser = async (user, transactionsTotal) => {
   try {
     const userData = await User.findById(
       user._id,
-      "-createdAt -password -updatedAt"
+      '-createdAt -password -updatedAt -expensesTotal -incomesTotal'
     );
     const userCategories = await Category.find({ owner: user._id });
 
-    const transactionsTotal = await getTransactionsTotal(user._id);
-
     const categories = separatesCategoriesByType(userCategories);
 
-    return { ...userData._doc, categories, transactionsTotal };
+    return {
+      ...userData._doc,
+      categories,
+      transactionsTotal,
+    };
   } catch (error) {
     throw error;
   }

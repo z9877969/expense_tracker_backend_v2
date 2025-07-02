@@ -1,9 +1,9 @@
-const { Schema, model } = require("mongoose");
+const { Schema, model } = require('mongoose');
 const {
   userSchema: constants,
   transactionSchema,
   regex,
-} = require("../../constants");
+} = require('../../constants');
 
 const userSchema = new Schema(
   {
@@ -11,18 +11,18 @@ const userSchema = new Schema(
       type: String,
       minLength: constants.USER_NAME_LENGTH.MIN,
       maxLength: constants.USER_NAME_LENGTH.MAX,
-      required: [true, "Name is required"],
+      required: [true, 'Name is required'],
     },
     email: {
       type: String,
-      required: [true, "Email is required"],
+      required: [true, 'Email is required'],
       unique: true,
       match: regex.EMAIL_REGEX,
       maxLength: constants.EMAIL_LENGTH.MAX,
     },
     password: {
       type: String,
-      required: [true, "Password is required"],
+      required: [true, 'Password is required'],
       minLength: constants.PASSWORD_LENGTH.MIN,
       maxLength: constants.PASSWORD_LENGTH.MAX,
     },
@@ -36,6 +36,14 @@ const userSchema = new Schema(
       default: transactionSchema.TRANSACTIONS_CURRENCY.UAH,
       enum: Object.values(transactionSchema.TRANSACTIONS_CURRENCY),
     },
+    incomesTotal: {
+      type: Number,
+      default: 0,
+    },
+    expensesTotal: {
+      type: Number,
+      default: 0,
+    },
   },
   {
     versionKey: false,
@@ -43,7 +51,7 @@ const userSchema = new Schema(
   }
 );
 
-const User = model("user", userSchema);
+const User = model('user', userSchema);
 
 module.exports = {
   User,

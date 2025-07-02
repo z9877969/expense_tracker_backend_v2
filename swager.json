@@ -534,7 +534,7 @@
         "summary": "Get user`s transactions by transaction type and date",
         "parameters": [
           {
-            "in": "params",
+            "in": "path",
             "description": "Transactions type",
             "name": "type",
             "schema": {
@@ -584,17 +584,23 @@
         "summary": "Remove user`s transaction by ID",
         "parameters": [
           {
-            "in": "params",
+            "in": "path",
             "description": "Transactions ID",
             "name": "id",
             "required": true
           }
         ],
-        "security": [{"Bearer": []}],
+        "security": [{ "Bearer": [] }],
         "responses": {
-          "204": {
+          "200": {
             "description": "Successfull operation",
-            "content": {}
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteTransactionResponse"
+                }
+              }
+            }
           },
           "400": {
             "description": "No token provided",
@@ -621,7 +627,7 @@
         "summary": "Update user`s transactions by transaction",
         "parameters": [
           {
-            "in": "params",
+            "in": "path",
             "description": "Transactions type",
             "name": "type",
             "schema": {
@@ -630,15 +636,16 @@
             "required": true
           },
           {
-            "in": "params",
+            "in": "path",
             "description": "Updating transaction ID",
             "name": "id",
             "schema": {
               "example": "6529f0a3cdeb9c878cbc5259"
-            }
+            },
+            "required": true
           }
         ],
-        "security": [{"Bearer": []}],
+        "security": [{ "Bearer": [] }],
         "requestBody": {
           "description": "User`s transaction object",
           "content": {
@@ -1015,7 +1022,6 @@
         }
       },
       "CreateTransactionRequest": {
-        "required": ["type", "date", "time", "category", "sum"],
         "$ref": "#/components/examples/TransactionRequestSchema"
       },
       "CreateTransactionResponse": {
@@ -1058,20 +1064,37 @@
         "description": "Updated transaction data",
         "type": "object",
         "properties": {
-          "date": {
-            "$ref": "#/components/examples/transaction/date"
+          "transaction": {
+            "type": "object",
+            "properties": {
+              "date": {
+                "$ref": "#/components/examples/transaction/date"
+              },
+              "time": {
+                "$ref": "#/components/examples/transaction/time"
+              },
+              "category": {
+                "$ref": "#/components/examples/CategoryResponseItem"
+              },
+              "sum": {
+                "$ref": "#/components/examples/transaction/sum"
+              },
+              "comment": {
+                "$ref": "#/components/examples/transaction/comment"
+              }
+            }
           },
-          "time": {
-            "$ref": "#/components/examples/transaction/time"
-          },
-          "category": {
-            "$ref": "#/components/examples/CategoryResponseItem"
-          },
-          "sum": {
-            "$ref": "#/components/examples/transaction/sum"
-          },
-          "comment": {
-            "$ref": "#/components/examples/transaction/comment"
+          "total": {
+            "$ref": "#/components/examples/transaction/total"
+          }
+        }
+      },
+      "DeleteTransactionResponse": {
+        "description": "Total after transaction was deleted",
+        "type": "object",
+        "properties": {
+          "total": {
+            "$ref": "#/components/examples/transaction/total"
           }
         }
       }
@@ -1156,6 +1179,7 @@
       },
       "TransactionRequestSchema": {
         "type": "object",
+        "required": ["type", "date", "time", "category", "sum"],
         "properties": {
           "type": {
             "$ref": "#/components/examples/transaction/incomesType"
@@ -1180,26 +1204,34 @@
       "TransactionResponseSchema": {
         "type": "object",
         "properties": {
-          "_id": {
-            "$ref": "#/components/examples/transaction/id"
+          "transaction": {
+            "type": "object",
+            "properties": {
+              "_id": {
+                "$ref": "#/components/examples/transaction/id"
+              },
+              "type": {
+                "$ref": "#/components/examples/transaction/incomesType"
+              },
+              "date": {
+                "$ref": "#/components/examples/transaction/date"
+              },
+              "time": {
+                "$ref": "#/components/examples/transaction/time"
+              },
+              "category": {
+                "$ref": "#/components/examples/category/id"
+              },
+              "sum": {
+                "$ref": "#/components/examples/transaction/sum"
+              },
+              "comment": {
+                "$ref": "#/components/examples/transaction/comment"
+              }
+            }
           },
-          "type": {
-            "$ref": "#/components/examples/transaction/incomesType"
-          },
-          "date": {
-            "$ref": "#/components/examples/transaction/date"
-          },
-          "time": {
-            "$ref": "#/components/examples/transaction/time"
-          },
-          "category": {
-            "$ref": "#/components/examples/category/id"
-          },
-          "sum": {
-            "$ref": "#/components/examples/transaction/sum"
-          },
-          "comment": {
-            "$ref": "#/components/examples/transaction/comment"
+          "total": {
+            "$ref": "#/components/examples/transaction/total"
           }
         }
       },
@@ -1382,6 +1414,7 @@
           "example": "December salary"
         },
         "total": {
+          "description": "Transactions sum total of the appropriate type",
           "type": "integer",
           "min": 0,
           "example": 700

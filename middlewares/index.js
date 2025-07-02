@@ -1,11 +1,12 @@
-const validateAuth = require("./validation/validateAuth");
-const validateUser = require("./validation/validateUser");
-const validateCategory = require("./validation/validateCategory");
-const validateTransaction = require("./validation/validateTransaction");
-const authorization = require("./authorization");
-const { upload } = require("./multerUpload");
-const userAccessToEntity = require("./userAccessToEntity");
-const checkCategoryRemoving = require("./checkCategoryRemoving");
+const validateAuth = require('./validation/validateAuth');
+const validateUser = require('./validation/validateUser');
+const validateCategory = require('./validation/validateCategory');
+const validateTransaction = require('./validation/validateTransaction');
+const authorization = require('./authorization');
+const { upload } = require('./multerUpload');
+const userAccessToEntity = require('./userAccessToEntity');
+const checkCategoryRemoving = require('./checkCategoryRemoving');
+const { auditTransactions } = require('./auditTransactions');
 
 module.exports = {
   validateAuth,
@@ -16,4 +17,5 @@ module.exports = {
   upload,
   userAccessToEntity,
   checkCategoryRemoving,
+  auditTransactions,
 };
