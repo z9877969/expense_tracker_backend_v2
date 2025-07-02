@@ -261,7 +261,7 @@
         "summary": "Updates user`s avatar",
         "security": [{ "Bearer": [] }],
         "requestBody": {
-          "description": "New user`s avatar file",
+          "description": "New user`s avatar file. Max file`s size is 1.6Mb",
           "content": {
             "multipart/form-data": {
               "schema": {

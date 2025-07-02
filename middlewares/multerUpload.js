@@ -1,6 +1,6 @@
-const multer = require("multer");
-const path = require("path");
-const { dirPath } = require("../helpers/filesTools");
+const multer = require('multer');
+const path = require('path');
+const { dirPath } = require('../helpers/filesTools');
 
 const multerConfig = multer.diskStorage({
   destination: dirPath.tmp,
@@ -9,7 +9,13 @@ const multerConfig = multer.diskStorage({
   },
 });
 
-const upload = multer({ storage: multerConfig });
+const upload = multer({
+  storage: multerConfig,
+  limits: {
+    fieldSize: 1024 * 1024 * 1.6,
+    fileSize: 1024 * 1024 * 1.6,
+  },
+});
 
 module.exports = {
   upload,
