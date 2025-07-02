@@ -11,10 +11,10 @@
   },
   "servers": [
     {
-      "url": "https://expense-tracker.b.goit.study/api/"
+      "url": "http://localhost:4040/api/"
     },
     {
-      "url": "http://localhost:4040/api/"
+      "url": "https://expense-tracker.b.goit.study/api/"
     }
   ],
   "tags": [
@@ -38,9 +38,7 @@
   "paths": {
     "/auth/register": {
       "post": {
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "summary": "User registration",
         "parameters": [],
         "requestBody": {
@@ -78,9 +76,7 @@
     },
     "/auth/login": {
       "post": {
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "summary": "User login",
         "parameters": [],
         "requestBody": {
@@ -118,22 +114,9 @@
     },
     "/auth/logout": {
       "get": {
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "summary": "User logout",
-        "parameters": [
-          {
-            "in": "header",
-            "name": "Authorization",
-            "required": true
-          }
-        ],
-        "security": [
-          {
-            "Bearer": []
-          }
-        ],
+        "security": [{ "Bearer": [] }],
         "responses": {
           "204": {
             "description": "Successfull operation",
@@ -156,17 +139,8 @@
     },
     "/auth/refresh": {
       "post": {
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "summary": "Gets new pair of tokens (use Bearer {refreshToken} instead of accessToken)",
-        "parameters": [
-          {
-            "in": "header",
-            "name": "Authorization",
-            "required": true
-          }
-        ],
         "requestBody": {
           "description": "SID object",
           "required": true,
@@ -178,11 +152,7 @@
             }
           }
         },
-        "security": [
-          {
-            "Bearer": []
-          }
-        ],
+        "security": [{ "Bearer": [] }],
         "responses": {
           "200": {
             "description": "Successfull operation",
@@ -211,22 +181,9 @@
     },
     "/users/current": {
       "get": {
-        "tags": [
-          "User"
-        ],
+        "tags": ["User"],
         "summary": "Gets about user info",
-        "parameters": [
-          {
-            "in": "header",
-            "name": "Authorization",
-            "required": true
-          }
-        ],
-        "security": [
-          {
-            "Bearer": []
-          }
-        ],
+        "security": [{ "Bearer": [] }],
         "responses": {
           "200": {
             "description": "Successfull operation",
@@ -255,22 +212,9 @@
     },
     "/users/info": {
       "patch": {
-        "tags": [
-          "User"
-        ],
+        "tags": ["User"],
         "summary": "Updates about user info",
-        "parameters": [
-          {
-            "in": "header",
-            "name": "Authorization",
-            "required": true
-          }
-        ],
-        "security": [
-          {
-            "Bearer": []
-          }
-        ],
+        "security": [{ "Bearer": [] }],
         "requestBody": {
           "description": "User`s data to update. At least one field is required.",
           "content": {
@@ -313,22 +257,9 @@
     },
     "/users/avatar": {
       "patch": {
-        "tags": [
-          "User"
-        ],
+        "tags": ["User"],
         "summary": "Updates user`s avatar",
-        "parameters": [
-          {
-            "in": "header",
-            "name": "Authorization",
-            "required": true
-          }
-        ],
-        "security": [
-          {
-            "Bearer": []
-          }
-        ],
+        "security": [{ "Bearer": [] }],
         "requestBody": {
           "description": "New user`s avatar file",
           "content": {
@@ -365,28 +296,9 @@
         }
       },
       "delete": {
-        "tags": [
-          "User"
-        ],
+        "tags": ["User"],
         "summary": "Remove user`s avatar",
-        "parameters": [
-          {
-            "in": "header",
-            "name": "Authorization",
-            "required": true
-          },
-          {
-            "in": "path",
-            "name": "avatarId",
-            "description": "User`s avatar id. (value into end of baseUrl before '.webp')",
-            "required": true
-          }
-        ],
-        "security": [
-          {
-            "Bearer": []
-          }
-        ],
+        "security": [{ "Bearer": [] }],
         "responses": {
           "204": {
             "description": "Successfull operation",
@@ -413,22 +325,9 @@
     },
     "/categories": {
       "post": {
-        "tags": [
-          "Category"
-        ],
+        "tags": ["Category"],
         "summary": "Creates user`s transactions category",
-        "parameters": [
-          {
-            "in": "header",
-            "name": "Authorization",
-            "required": true
-          }
-        ],
-        "security": [
-          {
-            "Bearer": []
-          }
-        ],
+        "security": [{ "Bearer": [] }],
         "requestBody": {
           "description": "User`s transactions category object",
           "content": {
@@ -465,22 +364,9 @@
         }
       },
       "get": {
-        "tags": [
-          "Category"
-        ],
+        "tags": ["Category"],
         "summary": "Get user`s transactions categories",
-        "parameters": [
-          {
-            "in": "header",
-            "name": "Authorization",
-            "required": true
-          }
-        ],
-        "security": [
-          {
-            "Bearer": []
-          }
-        ],
+        "security": [{ "Bearer": [] }],
         "responses": {
           "200": {
             "description": "Successfull operation",
@@ -509,27 +395,16 @@
     },
     "/categories/{id}": {
       "patch": {
-        "tags": [
-          "Category"
-        ],
+        "tags": ["Category"],
         "summary": "Update user`s transactions category",
         "parameters": [
-          {
-            "in": "header",
-            "name": "Authorization",
-            "required": true
-          },
           {
             "in": "path",
             "name": "id",
             "required": true
           }
         ],
-        "security": [
-          {
-            "Bearer": []
-          }
-        ],
+        "security": [{ "Bearer": [] }],
         "requestBody": {
           "description": "Transaction category id. ('_id' field in category object)",
           "content": {
@@ -570,27 +445,16 @@
         }
       },
       "delete": {
-        "tags": [
-          "Category"
-        ],
+        "tags": ["Category"],
         "summary": "Remove user`s transaction category",
         "parameters": [
-          {
-            "in": "header",
-            "name": "Authorization",
-            "required": true
-          },
           {
             "in": "path",
             "name": "id",
             "required": true
           }
         ],
-        "security": [
-          {
-            "Bearer": []
-          }
-        ],
+        "security": [{ "Bearer": [] }],
         "responses": {
           "204": {
             "description": "Successfull operation",
@@ -621,22 +485,9 @@
     },
     "/transactions": {
       "post": {
-        "tags": [
-          "Transactions"
-        ],
+        "tags": ["Transactions"],
         "summary": "Creates user`s transaction",
-        "parameters": [
-          {
-            "in": "header",
-            "name": "Authorization",
-            "required": true
-          }
-        ],
-        "security": [
-          {
-            "Bearer": []
-          }
-        ],
+        "security": [{ "Bearer": [] }],
         "requestBody": {
           "description": "User`s transaction object",
           "content": {
@@ -679,25 +530,15 @@
     },
     "/transactions/{type}": {
       "get": {
-        "tags": [
-          "Transactions"
-        ],
+        "tags": ["Transactions"],
         "summary": "Get user`s transactions by transaction type and date",
         "parameters": [
-          {
-            "in": "header",
-            "name": "Authorization",
-            "required": true
-          },
           {
             "in": "params",
             "description": "Transactions type",
             "name": "type",
             "schema": {
-              "enum": [
-                "incomes",
-                "expenses"
-              ]
+              "enum": ["incomes", "expenses"]
             },
             "required": true
           },
@@ -710,11 +551,7 @@
             }
           }
         ],
-        "security": [
-          {
-            "Bearer": []
-          }
-        ],
+        "security": [{ "Bearer": [] }],
         "responses": {
           "200": {
             "description": "Successfull operation",
@@ -739,18 +576,13 @@
             "content": {}
           }
         }
-      },
+      }
+    },
+    "/transactions/{id}": {
       "delete": {
-        "tags": [
-          "Transactions"
-        ],
+        "tags": ["Transactions"],
         "summary": "Remove user`s transaction by ID",
         "parameters": [
-          {
-            "in": "header",
-            "name": "Authorization",
-            "required": true
-          },
           {
             "in": "params",
             "description": "Transactions ID",
@@ -758,11 +590,7 @@
             "required": true
           }
         ],
-        "security": [
-          {
-            "Bearer": []
-          }
-        ],
+        "security": [{"Bearer": []}],
         "responses": {
           "204": {
             "description": "Successfull operation",
@@ -789,25 +617,15 @@
     },
     "/transactions/{type}/{id}": {
       "patch": {
-        "tags": [
-          "Transactions"
-        ],
+        "tags": ["Transactions"],
         "summary": "Update user`s transactions by transaction",
         "parameters": [
-          {
-            "in": "header",
-            "name": "Authorization",
-            "required": true
-          },
           {
             "in": "params",
             "description": "Transactions type",
             "name": "type",
             "schema": {
-              "enum": [
-                "incomes",
-                "expenses"
-              ]
+              "enum": ["incomes", "expenses"]
             },
             "required": true
           },
@@ -820,11 +638,7 @@
             }
           }
         ],
-        "security": [
-          {
-            "Bearer": []
-          }
-        ],
+        "security": [{"Bearer": []}],
         "requestBody": {
           "description": "User`s transaction object",
           "content": {
@@ -869,11 +683,7 @@
   "components": {
     "schemas": {
       "RegistrationRequest": {
-        "required": [
-          "name",
-          "email",
-          "password"
-        ],
+        "required": ["name", "email", "password"],
         "type": "object",
         "properties": {
           "name": {
@@ -919,10 +729,7 @@
         }
       },
       "LoginRequest": {
-        "required": [
-          "email",
-          "password"
-        ],
+        "required": ["email", "password"],
         "type": "object",
         "properties": {
           "email": {
@@ -972,11 +779,7 @@
               "currency": {
                 "type": "string",
                 "description": "User`s transactions currency",
-                "enum": [
-                  "usd",
-                  "eur",
-                  "uah"
-                ],
+                "enum": ["usd", "eur", "uah"],
                 "example": "usd"
               },
               "categories": {
@@ -1005,9 +808,7 @@
         }
       },
       "RefreshTokensRequest": {
-        "required": [
-          "sid"
-        ],
+        "required": ["sid"],
         "type": "object",
         "properties": {
           "sid": {
@@ -1065,11 +866,7 @@
           "currency": {
             "type": "string",
             "description": "User's transactions currency",
-            "enum": [
-              "usd",
-              "eur",
-              "uah"
-            ]
+            "enum": ["usd", "eur", "uah"]
           },
           "categories": {
             "$ref": "#/components/examples/CategoriesListSchema"
@@ -1092,11 +889,7 @@
           "currency": {
             "type": "string",
             "description": "User's transactions currency",
-            "enum": [
-              "usd",
-              "eur",
-              "uah"
-            ]
+            "enum": ["usd", "eur", "uah"]
           }
         }
       },
@@ -1117,18 +910,12 @@
           "currency": {
             "type": "string",
             "description": "User's transactions currency",
-            "enum": [
-              "usd",
-              "eur",
-              "uah"
-            ]
+            "enum": ["usd", "eur", "uah"]
           }
         }
       },
       "UpdateAvatarRequest": {
-        "required": [
-          "avatar"
-        ],
+        "required": ["avatar"],
         "type": "object",
         "properties": {
           "avatar": {
@@ -1148,19 +935,13 @@
         }
       },
       "CreateCategoryRequest": {
-        "required": [
-          "type",
-          "categoryName"
-        ],
+        "required": ["type", "categoryName"],
         "type": "object",
         "properties": {
           "type": {
             "type": "string",
             "description": "Transaction type",
-            "enum": [
-              "incomes",
-              "expenses"
-            ],
+            "enum": ["incomes", "expenses"],
             "example": "incomes"
           },
           "categoryName": {
@@ -1183,10 +964,7 @@
           "type": {
             "type": "string",
             "description": "Transaction type",
-            "enum": [
-              "incomes",
-              "expenses"
-            ],
+            "enum": ["incomes", "expenses"],
             "example": "incomes"
           },
           "categoryName": {
@@ -1202,9 +980,7 @@
         "$ref": "#/components/examples/CategoriesListSchema"
       },
       "UpdateCategoryRequest": {
-        "required": [
-          "categoryName"
-        ],
+        "required": ["categoryName"],
         "type": "object",
         "properties": {
           "_id": {
@@ -1239,13 +1015,7 @@
         }
       },
       "CreateTransactionRequest": {
-        "required": [
-          "type",
-          "date",
-          "time",
-          "category",
-          "sum"
-        ],
+        "required": ["type", "date", "time", "category", "sum"],
         "$ref": "#/components/examples/TransactionRequestSchema"
       },
       "CreateTransactionResponse": {
@@ -1573,19 +1343,13 @@
         "incomesType": {
           "description": "User`s transaction type",
           "type": "string",
-          "enum": [
-            "incomes",
-            "expenses"
-          ],
+          "enum": ["incomes", "expenses"],
           "example": "incomes"
         },
         "expensesType": {
           "description": "User`s transaction type",
           "type": "string",
-          "enum": [
-            "incomes",
-            "expenses"
-          ],
+          "enum": ["incomes", "expenses"],
           "example": "expenses"
         },
         "date": {

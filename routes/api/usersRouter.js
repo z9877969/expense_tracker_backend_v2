@@ -28,8 +28,8 @@ const usersRouterOptions = [
   },
   {
     method: "delete",
-    route: "/avatar/:avatarId",
-    middlewares: [validate.removeAvatar],
+    route: "/avatar",
+    middlewares: null,
     controller: controllers.removeUserAvatar,
   },
 ];
