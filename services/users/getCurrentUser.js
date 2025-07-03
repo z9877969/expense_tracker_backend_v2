@@ -3,6 +3,7 @@ const { separatesCategoriesByType } = require('../../helpers');
 
 const getCurrentUser = async (user, transactionsTotal) => {
   try {
+    const { expenses, incomes } = transactionsTotal;
     const userData = await User.findById(
       user._id,
       '-createdAt -password -updatedAt -expensesTotal -incomesTotal'
@@ -14,7 +15,10 @@ const getCurrentUser = async (user, transactionsTotal) => {
     return {
       ...userData._doc,
       categories,
-      transactionsTotal,
+      transactionsTotal: {
+        incomes: incomes ?? 0,
+        expenses: expenses ?? 0,
+      },
     };
   } catch (error) {
     throw error;

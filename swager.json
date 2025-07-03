@@ -11,9 +11,6 @@
   },
   "servers": [
     {
-      "url": "http://localhost:4040/api/"
-    },
-    {
       "url": "https://expense-tracker.b.goit.study/api/"
     }
   ],
