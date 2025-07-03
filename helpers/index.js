@@ -10,6 +10,7 @@ const createRouter = require("./createRouter");
 const separatesCategoriesByType = require("./separatesCategoriesByType");
 const getTransactionsTotal = require("./getTransactionsTotal");
 const validateDate = require("./validateDate");
+const validateQuery = require("./validateQuery");
 
 module.exports = {
   createError,
@@ -25,4 +26,5 @@ module.exports = {
   separatesCategoriesByType,
   getTransactionsTotal,
   validateDate,
+  validateQuery
 };

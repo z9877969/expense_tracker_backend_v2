@@ -1,4 +1,4 @@
-const { createRouter } = require("../../helpers");
+const { createRouter, validateQuery } = require("../../helpers");
 const {
   authorization,
   validateTransaction,
@@ -6,6 +6,7 @@ const {
 } = require("../../middlewares");
 const { transactions: c } = require("../../controllers");
 const { Transaction } = require("../../models");
+const { getTransactionsQuery } = require("../../models/transaction/validationSchemas");
 
 const options = [
   {
@@ -18,7 +19,7 @@ const options = [
     route: "/:type",
     method: "get",
     controller: c.getTransactions,
-    middlewares: [validateTransaction.checkType],
+    middlewares: [validateQuery(getTransactionsQuery), validateTransaction.checkType],
   },
   {
     route: "/:type/:id",

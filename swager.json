@@ -544,10 +544,19 @@
           },
           {
             "in": "query",
-            "description": "Transactions of chosed date or all transactions if without date",
+            "description": "Transactions of chosed date or all transactions if without date. Date format YYYY-MM-DD",
             "name": "date",
             "schema": {
-              "example": "2023-10-15"
+              "example": "2025-02-15"
+            }
+          },
+          {
+            "in": "query",
+            "description": "Transactions searching value by match to comment. min length: 3, max length: 24. Example: tickets",
+            "name": "search",
+            "schema": {
+              "minLength": 3,
+              "maxLength": 24
             }
           }
         ],
