@@ -1,7 +1,7 @@
 {
   "openapi": "3.0.1",
   "info": {
-    "version": "1.1.0",
+    "version": "1.1.1",
     "title": "WaterTraker API docs",
     "description": "API documentation for GoIT project 'Expense Tracker'. [Backend github repository](https://github.com/z9877969/expense_tracker_backend)",
     "license": {

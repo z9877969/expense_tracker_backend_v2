@@ -1,12 +1,13 @@
-const { createError, tokenTools, updateError } = require("../helpers");
-const { User, Session } = require("../models");
+const { createError, tokenTools, updateError } = require('../helpers');
+const { User, Session } = require('../models');
 
 const accessToken = async (req, res, next) => {
   try {
-    const [bearer, token] = req.headers.authorization.split(" ");
+    const { authorization = '' } = req.headers;
+    const [bearer, token] = authorization.split(' ');
 
-    if (bearer !== "Bearer" || !token) {
-      throw createError(400, "No token provided");
+    if (bearer !== 'Bearer' || !token) {
+      throw createError(400, 'No token provided');
     }
 
     try {
@@ -16,13 +17,13 @@ const accessToken = async (req, res, next) => {
       }
       const userSession = await Session.findById(sid);
       if (!userSession) {
-        throw createError(404, "Invalid session");
+        throw createError(404, 'Invalid session');
       }
 
       const user = await User.findById(id);
 
       if (!user) {
-        throw createError(404, "Invalid user");
+        throw createError(404, 'Invalid user');
       }
 
       req.user = user;
@@ -39,10 +40,10 @@ const accessToken = async (req, res, next) => {
 
 const refreshToken = async (req, res, next) => {
   try {
-    const [bearer, token] = req.headers.authorization.split(" ");
+    const [bearer, token] = req.headers.authorization.split(' ');
 
-    if (bearer !== "Bearer" || !token) {
-      throw createError(400, "No token provided");
+    if (bearer !== 'Bearer' || !token) {
+      throw createError(400, 'No token provided');
     }
 
     try {
@@ -52,13 +53,13 @@ const refreshToken = async (req, res, next) => {
       }
       const userSession = await Session.findById(sid);
       if (!userSession) {
-        throw createError(404, "Invalid session");
+        throw createError(404, 'Invalid session');
       }
 
       const user = await User.findById(id);
 
       if (!user) {
-        throw createError(404, "Invalid user");
+        throw createError(404, 'Invalid user');
       }
 
       req.user = user;
