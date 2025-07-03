@@ -1,0 +1,58 @@
+name: Deploy backend service
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-backend-service:
+    runs-on: ubuntu-latest
+    # оголошуємо всі змінні
+    env:
+      #глобальні змінні організації
+      SERVER_IP: ${{secrets.SERVER_IP}}
+      SERVER_USER: ${{secrets.SERVER_USER}}
+      SSH_PRIVATE_KEY: ${{secrets.SSH_PRIVATE_KEY}}
+      PROJECT_FOLDER: 'expense-tracker-b'
+      PORT: '3006'
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v2
+
+      - name: Create folder on remote server
+        run: |
+          echo "${{secrets.SSH_PRIVATE_KEY}}" > key.pem
+          chmod 600 key.pem
+          mkdir -p $HOME/.ssh && ssh-keyscan -H $SERVER_IP >> $HOME/.ssh/known_hosts
+          ssh -i key.pem $SERVER_USER@$SERVER_IP "mkdir -p /$SERVER_USER/$PROJECT_FOLDER"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v2
+        with:
+          node-version: '18'
+
+      - name: Create .env and run install
+        uses: actions/checkout@v2
+      - run: |
+          echo "
+          PORT=$PORT
+          DB_HOST=${{secrets.DB_HOST}}
+          ACCESS_SECRET_KEY=${{secrets.ACCESS_SECRET_KEY}}
+          AVATAR_DIR_NAME=${{secrets.AVATAR_DIR_NAME}}
+          CLOUD_API_KEY=${{secrets.CLOUD_API_KEY}}
+          CLOUD_API_SECRET=${{secrets.CLOUD_API_SECRET}}
+          CLOUD_NAME=${{secrets.CLOUD_NAME}}
+          REFRESH_SECRET_KEY=${{secrets.REFRESH_SECRET_KEY}}
+          " > .env
+          ls -la
+          echo "install module"
+          npm install --force
+          echo "${{secrets.SSH_PRIVATE_KEY}}" > key.pem
+          chmod 600 key.pem
+          mkdir -p $HOME/.ssh && ssh-keyscan -H $SERVER_IP >> $HOME/.ssh/known_hosts
+          ssh -i key.pem $SERVER_USER@$SERVER_IP "mkdir -p /$SERVER_USER/$PROJECT_FOLDER"
+          echo "Deploy files to folder"
+          rsync -rav -e "ssh -i key.pem" --delete-after ./ $SERVER_USER@$SERVER_IP:/$SERVER_USER/$PROJECT_FOLDER/
+          echo "Start project"
