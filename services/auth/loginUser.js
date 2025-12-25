@@ -1,11 +1,10 @@
+const { User, Category } = require('../../models');
 const {
   createError,
   passwordTools,
-  tokenTools,
   separatesCategoriesByType,
   getTransactionsTotal,
-} = require("../../helpers");
-const { User, Session, Category } = require("../../models");
+} = require('../../helpers');
 
 const loginUser = async (body) => {
   try {
@@ -19,16 +18,7 @@ const loginUser = async (body) => {
       throw createError(403, "Email doesn't exist / Password is wrong");
     }
 
-    await Session.deleteMany({ uid: user._id });
-
-    const { _id: sid } = await Session.create({ uid: user._id });
-
     const { _id, email, currency, name, avatarUrl } = user;
-
-    const { accessToken, refreshToken } = tokenTools.createTokens({
-      id: user._id,
-      sid,
-    });
 
     const userCategories = await Category.find({ owner: user._id });
 
@@ -36,18 +26,13 @@ const loginUser = async (body) => {
     const transactionsTotal = await getTransactionsTotal(user._id);
 
     return {
-      user: {
-        _id,
-        email,
-        name,
-        avatarUrl,
-        categories,
-        currency,
-        transactionsTotal,
-      },
-      sid,
-      accessToken,
-      refreshToken,
+      _id,
+      email,
+      name,
+      avatarUrl,
+      categories,
+      currency,
+      transactionsTotal,
     };
   } catch (error) {
     throw error;

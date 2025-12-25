@@ -11,7 +11,7 @@
   },
   "servers": [
     {
-      "url": "https://expense-tracker.b.goit.study/api/"
+      "url": "https://expense-tracker-v2.b.goit.study"
     }
   ],
   "tags": [
@@ -52,6 +52,11 @@
         "responses": {
           "201": {
             "description": "Successfull operation",
+            "headers": {
+              "Set-Cookie": {
+                "description": "Sets accessToken and refreshToken cookies on successful operation"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -90,6 +95,11 @@
         "responses": {
           "200": {
             "description": "Successfull operation",
+            "headers": {
+              "Set-Cookie": {
+                "description": "Sets accessToken and refreshToken cookies on successful operation"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -110,10 +120,14 @@
       }
     },
     "/auth/logout": {
-      "get": {
+      "post": {
         "tags": ["Auth"],
         "summary": "User logout",
-        "security": [{ "Bearer": [] }],
+        "security": [
+          {
+            "accessTokenAuth": []
+          }
+        ],
         "responses": {
           "204": {
             "description": "Successfull operation",
@@ -134,43 +148,30 @@
         }
       }
     },
-    "/auth/refresh": {
-      "post": {
+    "/auth/session": {
+      "get": {
         "tags": ["Auth"],
-        "summary": "Gets new pair of tokens (use Bearer {refreshToken} instead of accessToken)",
-        "requestBody": {
-          "description": "SID object",
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/RefreshTokensRequest"
-              }
-            }
+        "summary": "Refresh session",
+        "description": "Refreshes session and response a new pair of tokens. Request with refresh token in cookies is required",
+        "security": [
+          {
+            "accessTokenAuth": []
+          },
+          {
+            "refreshTokenAuth": []
           }
-        },
-        "security": [{ "Bearer": [] }],
+        ],
         "responses": {
           "200": {
-            "description": "Successfull operation",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RefreshTokensResponse"
-                }
+            "description": "Session updated successfuly",
+            "headers": {
+              "Set-Cookie": {
+                "description": "Sets accessToken and refreshToken cookies on successful operation"
               }
             }
           },
-          "400": {
-            "description": "No token provided / Bad request (invalid request body)",
-            "content": {}
-          },
-          "401": {
-            "description": "Unauthorized (invalid refresh token)",
-            "content": {}
-          },
-          "404": {
-            "description": "Invalid user / Invalid session",
+          "403": {
+            "description": "Access denied",
             "content": {}
           }
         }
@@ -180,7 +181,11 @@
       "get": {
         "tags": ["User"],
         "summary": "Gets about user info",
-        "security": [{ "Bearer": [] }],
+        "security": [
+          {
+            "accessTokenAuth": []
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successfull operation",
@@ -211,7 +216,11 @@
       "patch": {
         "tags": ["User"],
         "summary": "Updates about user info",
-        "security": [{ "Bearer": [] }],
+        "security": [
+          {
+            "accessTokenAuth": []
+          }
+        ],
         "requestBody": {
           "description": "User`s data to update. At least one field is required.",
           "content": {
@@ -256,7 +265,11 @@
       "patch": {
         "tags": ["User"],
         "summary": "Updates user`s avatar",
-        "security": [{ "Bearer": [] }],
+        "security": [
+          {
+            "accessTokenAuth": []
+          }
+        ],
         "requestBody": {
           "description": "New user`s avatar file. Max file`s size is 1.6Mb",
           "content": {
@@ -295,7 +308,11 @@
       "delete": {
         "tags": ["User"],
         "summary": "Remove user`s avatar",
-        "security": [{ "Bearer": [] }],
+        "security": [
+          {
+            "accessTokenAuth": []
+          }
+        ],
         "responses": {
           "204": {
             "description": "Successfull operation",
@@ -324,7 +341,11 @@
       "post": {
         "tags": ["Category"],
         "summary": "Creates user`s transactions category",
-        "security": [{ "Bearer": [] }],
+        "security": [
+          {
+            "accessTokenAuth": []
+          }
+        ],
         "requestBody": {
           "description": "User`s transactions category object",
           "content": {
@@ -363,7 +384,11 @@
       "get": {
         "tags": ["Category"],
         "summary": "Get user`s transactions categories",
-        "security": [{ "Bearer": [] }],
+        "security": [
+          {
+            "accessTokenAuth": []
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successfull operation",
@@ -401,7 +426,11 @@
             "required": true
           }
         ],
-        "security": [{ "Bearer": [] }],
+        "security": [
+          {
+            "accessTokenAuth": []
+          }
+        ],
         "requestBody": {
           "description": "Transaction category id. ('_id' field in category object)",
           "content": {
@@ -451,7 +480,11 @@
             "required": true
           }
         ],
-        "security": [{ "Bearer": [] }],
+        "security": [
+          {
+            "accessTokenAuth": []
+          }
+        ],
         "responses": {
           "204": {
             "description": "Successfull operation",
@@ -484,7 +517,11 @@
       "post": {
         "tags": ["Transactions"],
         "summary": "Creates user`s transaction",
-        "security": [{ "Bearer": [] }],
+        "security": [
+          {
+            "accessTokenAuth": []
+          }
+        ],
         "requestBody": {
           "description": "User`s transaction object",
           "content": {
@@ -557,7 +594,11 @@
             }
           }
         ],
-        "security": [{ "Bearer": [] }],
+        "security": [
+          {
+            "accessTokenAuth": []
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successfull operation",
@@ -596,7 +637,11 @@
             "required": true
           }
         ],
-        "security": [{ "Bearer": [] }],
+        "security": [
+          {
+            "accessTokenAuth": []
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successfull operation",
@@ -651,7 +696,11 @@
             "required": true
           }
         ],
-        "security": [{ "Bearer": [] }],
+        "security": [
+          {
+            "accessTokenAuth": []
+          }
+        ],
         "requestBody": {
           "description": "User`s transaction object",
           "content": {
@@ -763,60 +812,40 @@
       "LoginResponse": {
         "type": "object",
         "properties": {
-          "user": {
-            "type": "object",
-            "properties": {
-              "_id": {
-                "type": "string",
-                "description": "User`s id",
-                "example": "507f1f77bcf86cd799439011"
-              },
-              "email": {
-                "type": "string",
-                "description": "User's email",
-                "format": "email",
-                "maxLength": 64
-              },
-              "name": {
-                "type": "string",
-                "description": "User`s name",
-                "minLength": 2,
-                "maxLength": 32,
-                "example": "Bob"
-              },
-              "avatarUrl": {
-                "type": "string",
-                "description": "User`s avatar url",
-                "example": "https://some.url.com/path/to/avatar.jpg or null"
-              },
-              "currency": {
-                "type": "string",
-                "description": "User`s transactions currency",
-                "enum": ["usd", "eur", "uah"],
-                "example": "usd"
-              },
-              "categories": {
-                "$ref": "#/components/examples/CategoriesListSchema"
-              },
-              "transactionsTotal": {
-                "$ref": "#/components/examples/transactionsTotal"
-              }
-            }
-          },
-          "accessToken": {
+          "_id": {
             "type": "string",
-            "description": "Session`s access token (needed for all requests)",
-            "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiI1ZmMyMDg1YmQwOTM2NTI4MTA3Y2UyNzQiLCJzaWQiOiI1ZmMyZDJmY2UxZDIwNTA2NzAyYmRkMjIiLCJpYXQiOjE2MDY2MDM1MTYsImV4cCI6MTYwNjYwNzExNn0.rJ_QjU4KvA76H96RHsvOBChK0Vjbd0NmqjMxdQVJIXA"
-          },
-          "refreshToken": {
-            "type": "string",
-            "description": "Session's refresh token (needed for /auth/refresh)",
-            "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiI1ZmMyMDg1YmQwOTM2NTI4MTA3Y2UyNzQiLCJzaWQiOiI1ZmMyZDJmY2UxZDIwNTA2NzAyYmRkMjIiLCJpYXQiOjE2MDY2MDM1MTYsImV4cCI6MTYwNjYwNzExNn0.rJ_QjU4KvA76H96RHsvOBChK0Vjbd0NmqjMxdQVJIXB"
-          },
-          "sid": {
-            "type": "string",
-            "description": "Session`s id",
+            "description": "User`s id",
             "example": "507f1f77bcf86cd799439011"
+          },
+          "email": {
+            "type": "string",
+            "description": "User's email",
+            "format": "email",
+            "maxLength": 64
+          },
+          "name": {
+            "type": "string",
+            "description": "User`s name",
+            "minLength": 2,
+            "maxLength": 32,
+            "example": "Bob"
+          },
+          "avatarUrl": {
+            "type": "string",
+            "description": "User`s avatar url",
+            "example": "https://some.url.com/path/to/avatar.jpg or null"
+          },
+          "currency": {
+            "type": "string",
+            "description": "User`s transactions currency",
+            "enum": ["usd", "eur", "uah"],
+            "example": "usd"
+          },
+          "categories": {
+            "$ref": "#/components/examples/CategoriesListSchema"
+          },
+          "transactionsTotal": {
+            "$ref": "#/components/examples/transactionsTotal"
           }
         }
       },
@@ -1106,10 +1135,15 @@
       }
     },
     "securitySchemes": {
-      "Bearer": {
-        "type": "http",
-        "scheme": "bearer",
-        "bearerFormat": "JWT"
+      "accessTokenAuth": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "accessToken"
+      },
+      "refreshTokenAuth": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "refreshToken"
       }
     },
     "examples": {

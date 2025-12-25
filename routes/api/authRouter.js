@@ -19,16 +19,16 @@ const authRouterOptions = [
     controller: controllers.loginUser,
   },
   {
-    method: "get",
+    method: "post",
     route: "/logout",
     middlewares: [authorization.accessToken],
     controller: controllers.logoutUser,
   },
   {
-    method: "post",
-    route: "/refresh",
-    middlewares: [authorization.refreshToken, validate.refreshTokens],
-    controller: controllers.refreshTokens,
+    method: "get",
+    route: "/session",
+    middlewares: null,
+    controller: controllers.refreshSession,
   },
 ];
 

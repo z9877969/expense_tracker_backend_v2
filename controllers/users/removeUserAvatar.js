@@ -9,7 +9,7 @@ module.exports.removeUserAvatar = async (req, res, next) => {
       avatarId,
       userId: user._id,
     });
-    res.json().status(204);
+    res.status(204).json();
   } catch (error) {
     next(error);
   }
